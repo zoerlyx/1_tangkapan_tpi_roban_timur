@@ -1,0 +1,99 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Produksi dan nilai produksi TPI Roban Timur, 2015–2026</title><style>
+:root{color-scheme:light;--bg:#f6f6f3;--card:#fff;--ink:#191919;--ink2:#666;--grid:#e8e8e5;--line:#d6d6d2;--s1:#257de0;--s2:#f47230;--s3:#00b894;--gray:#a3a3a3;--band:rgba(37,125,224,.09);--warn:#fff3df;--warnink:#6b4300;--chip:#efefec}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#111;--card:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#2c2c2c;--line:#3a3a3a;--s1:#338ced;--s2:#e76624;--s3:#00a888;--gray:#777;--band:rgba(51,140,237,.16);--warn:#2b2418;--warnink:#e8c88a;--chip:#262626}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111;--card:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#2c2c2c;--line:#3a3a3a;--s1:#338ced;--s2:#e76624;--s3:#00a888;--gray:#777;--band:rgba(51,140,237,.16);--warn:#2b2418;--warnink:#e8c88a;--chip:#262626}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.kicker{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin:0 0 4px}
+h1{font-size:clamp(21px,3.4vw,28px);line-height:1.2;margin:0 0 8px}
+.dek{color:var(--ink2);margin:0 0 18px;max-width:70ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 16px}
+.card h2{font-size:15px;margin:0 0 4px}
+.sub{color:var(--ink2);font-size:13px;margin:0 0 10px}
+.controls{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 12px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+button,select{font:inherit;font-size:13px;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+label.chk{font-size:13px;display:flex;gap:6px;align-items:center;cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink);margin:0 0 6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.legend i.sq{border-radius:2px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:inherit}
+.grid line{stroke:var(--grid)}
+.axt{fill:var(--ink2);font-size:11px}
+.lbl{fill:var(--ink);font-size:12px}
+.hit{fill:transparent}
+.hit:hover,.hit:focus{fill:rgba(128,128,128,.10)}
+.stat{display:flex;flex-wrap:wrap;gap:8px 22px;margin:4px 0 12px}
+.stat div{min-width:130px}.stat b{display:block;font-size:22px;line-height:1.2}.stat span{font-size:12px;color:var(--ink2)}
+.note{background:var(--warn);color:var(--warnink);border-radius:10px;padding:10px 14px;font-size:13px}
+.note ul{margin:6px 0 0;padding-left:18px}.note li{margin:3px 0}
+details{margin-top:10px}summary{cursor:pointer;font-size:13px;color:var(--ink2)}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--grid);vertical-align:top}
+th{color:var(--ink2);font-weight:600}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+#tip{position:fixed;display:none;z-index:9;pointer-events:none;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 4px 18px rgba(0,0,0,.18);border-radius:8px;padding:8px 10px;font-size:12.5px;max-width:300px;line-height:1.45}
+#tip b{display:block;margin-bottom:2px}
+#tip .m{color:var(--ink2)}
+footer{font-size:12px;color:var(--ink2);margin-top:18px}
+footer a{color:inherit}
+.theme{flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.cards .c{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px}
+.cards .c b{display:block;margin-bottom:4px}
+.cards .c ul{margin:0;padding-left:16px}
+.bars .row{display:grid;grid-template-columns:minmax(120px,38%) 1fr 34px;gap:10px;align-items:center;margin:5px 0;font-size:13px}
+.bars .tr{height:16px;background:var(--grid);border-radius:4px;position:relative}
+.bars .fb{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2)}
+@media(max-width:520px){.bars .row{grid-template-columns:1fr 34px}.bars .tr{grid-column:1/3;order:3}}
+</style></head><body><div class="wrap">
+<header><h1>Produksi dan nilai produksi TPI Roban Timur, 2015–2026</h1><button id="theme" class="theme" type="button" aria-label="Ganti tema">◐ Tema</button></header><section class="card"><div class="controls"><div class="tabs" id="tabs" role="tablist"></div></div>
+<div class="legend"><span><i class="sq" style="background:var(--s1)"></i>2015–2021</span><span><i class="sq" style="background:var(--s2)"></i>2022–2026</span></div><div id="chart"></div>
+<div class="controls" style="margin-top:12px"><span>Sebelum:</span><select id="b0"></select>–<select id="b1"></select><span>Sesudah:</span><select id="a0"></select>–<select id="a1"></select></div><div class="stat" id="stat"></div>
+<details><summary>Tabel data</summary><div class="tw"><table id="tbl"></table></div></details></section><footer>Sumber: Produksi_TPI_Roban_Timur.xlsx. Tanggal proyek: groundbreaking 28 Agu 2015 (<a href='https://www.gem.wiki/PLTU_Batang'>GEM</a>); COD Unit 1 15 Agu 2022 dan Unit 2 31 Agu 2022 (<a href='https://www.bhimasenapower.co.id/content/3050/proyek-pltu-batang-2-x-1.000-mw-mencapai-operasi-komersial-penuh'>PT Bhimasena Power Indonesia</a>).</footer></div>
+<script>
+const NS='http://www.w3.org/2000/svg';
+const $=s=>document.querySelector(s);
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a||{})e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function tx(p,x,y,s,a){const t=el('text',Object.assign({x:x,y:y},a||{}),p);t.textContent=s;return t}
+function nf(n,d){d=d||0;return n.toLocaleString('id-ID',{maximumFractionDigits:d,minimumFractionDigits:d})}
+function niceMax(v){const p=Math.pow(10,Math.floor(Math.log10(v)));const f=v/p;const n=f<=1?1:f<=2?2:f<=2.5?2.5:f<=3?3:f<=4?4:f<=5?5:f<=8?8:10;return n*p}
+function fmtRp(v){const a=Math.abs(v),sg=v<0?'−':'';if(a>=1e6){let t=nf(a/1e6,2).replace(/,00$/,'').replace(/(,\d)0$/,'$1');return sg+'Rp'+t+' jt'}return sg+'Rp'+nf(a/1e3)+' rb'}
+const tipEl=document.createElement('div');tipEl.id='tip';document.body.appendChild(tipEl);
+function moveTip(e){const w=tipEl.offsetWidth,h=tipEl.offsetHeight;let x=e.clientX+14,y=e.clientY+14;if(x+w>innerWidth-8)x=e.clientX-w-14;if(x<8)x=8;if(y+h>innerHeight-8)y=e.clientY-h-14;if(y<8)y=8;tipEl.style.left=x+'px';tipEl.style.top=y+'px'}
+function showTip(h,e){tipEl.innerHTML=h;tipEl.style.display='block';moveTip(e)}
+function hideTip(){tipEl.style.display='none'}
+function hover(n,html){const g=()=>typeof html==='function'?html():html;
+ n.addEventListener('mouseenter',e=>showTip(g(),e));n.addEventListener('mousemove',moveTip);n.addEventListener('mouseleave',hideTip);
+ n.addEventListener('click',e=>{showTip(g(),e);clearTimeout(n._t);n._t=setTimeout(hideTip,2500)});
+ n.addEventListener('focus',()=>{const r=n.getBoundingClientRect();showTip(g(),{clientX:r.left+r.width/2,clientY:r.top})});n.addEventListener('blur',hideTip);n.setAttribute('tabindex','0')}
+function onResize(fn){let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(fn,100)})}
+function initTheme(){const b=$('#theme');if(!b)return;b.addEventListener('click',()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=dark?'light':'dark'})}
+initTheme();
+
+const DATA=[{"tahun": 2015, "volume_kg": 202087.0, "nilai_rp": 2222953000.0}, {"tahun": 2016, "volume_kg": 217694.0, "nilai_rp": 2612329000.0}, {"tahun": 2017, "volume_kg": 185572.0, "nilai_rp": 2041290000.0}, {"tahun": 2018, "volume_kg": 176788.0, "nilai_rp": 2121456000.0}, {"tahun": 2019, "volume_kg": 208517.0, "nilai_rp": 2189430000.0}, {"tahun": 2020, "volume_kg": 230654.0, "nilai_rp": 2306539000.0}, {"tahun": 2021, "volume_kg": 243948.0, "nilai_rp": 2561459018.0}, {"tahun": 2022, "volume_kg": 74051.0, "nilai_rp": 2302294000.0}, {"tahun": 2023, "volume_kg": 67113.0, "nilai_rp": 2200547000.0}, {"tahun": 2024, "volume_kg": 79742.0, "nilai_rp": 273274393.0}, {"tahun": 2025, "volume_kg": 93012.0, "nilai_rp": 318752124.0}, {"tahun": 2026, "volume_kg": 57649.0, "nilai_rp": 197563123.0}];
+const D=DATA;const M={kg:{label:'Volume (kg)',f:d=>d.volume_kg,fmt:v=>nf(v)+' kg',ax:v=>nf(v)},rp:{label:'Nilai (Rp)',f:d=>d.nilai_rp,fmt:v=>'Rp'+nf(v/1e9,2)+' miliar',ax:v=>nf(v/1e9,1)+' M'}};
+let metric='kg',b0=2019,b1=2021,a0=2022,a1=2024;const yrs=D.map(d=>d.tahun);
+const MS=[[2015.65,'Groundbreaking · 28 Agu 2015','start'],[2022.62,'COD Unit 1 & 2 · Agu 2022','end']];
+function avg(a,b){const r=D.filter(d=>d.tahun>=a&&d.tahun<=b);return r.reduce((s,d)=>s+M[metric].f(d),0)/r.length}
+function draw(){const wrap=$('#chart');wrap.innerHTML='';const W=wrap.clientWidth||800,H=Math.max(300,Math.min(430,W*.52)),m={t:40,r:12,b:30,l:W<480?44:58};
+ const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':M[metric].label},wrap);const f=M[metric].f,ymax=niceMax(Math.max(...D.map(f))*1.05),x0=2014.4,x1=2026.6;
+ const xs=y=>m.l+(y-x0)/(x1-x0)*(W-m.l-m.r),ys=v=>H-m.b-v/ymax*(H-m.t-m.b),bw=(W-m.l-m.r)/(x1-x0)*.66,g=el('g',{class:'grid'},svg);
+ for(let i=0;i<=5;i++){const v=ymax*i/5,y=ys(v);el('line',{x1:m.l,x2:W-m.r,y1:y,y2:y},g);tx(svg,m.l-6,y+4,M[metric].ax(v),{class:'axt','text-anchor':'end'})}
+ [[b0,b1],[a0,a1]].forEach(([s,e])=>el('rect',{x:xs(s-.5),y:m.t,width:xs(e+.5)-xs(s-.5),height:H-m.t-m.b,style:'fill:var(--band)'},svg));
+ D.forEach(d=>{const y=ys(f(d));el('rect',{x:xs(d.tahun)-bw/2,y,width:bw,height:Math.max(H-m.b-y,0),rx:3,style:'fill:var('+(d.tahun<2022?'--s1':'--s2')+')'},svg);if(!(W<520&&d.tahun%2))tx(svg,xs(d.tahun),H-m.b+16,d.tahun,{class:'axt','text-anchor':'middle'})});
+ [[b0,b1],[a0,a1]].forEach(([s,e])=>{const v=avg(s,e),y=ys(v);el('line',{x1:xs(s-.5),x2:xs(e+.5),y1:y,y2:y,style:'stroke:var(--ink);stroke-width:2;stroke-dasharray:5 3'},svg);tx(svg,(xs(s-.5)+xs(e+.5))/2,y-6,'rata-rata '+M[metric].ax(v),{class:'lbl','text-anchor':'middle',style:'font-size:11px;paint-order:stroke;stroke:var(--card);stroke-width:3px'})});
+ MS.forEach(([yy,lab,an])=>{const x=xs(yy);el('line',{x1:x,x2:x,y1:m.t-8,y2:H-m.b,style:'stroke:var(--ink2);stroke-dasharray:2 3'},svg);tx(svg,x+(an==='end'?-4:4),m.t-14,lab,{class:'axt','text-anchor':an})});
+ D.forEach(d=>{const w=(W-m.l-m.r)/(x1-x0),r=el('rect',{class:'hit',x:xs(d.tahun)-w/2,y:m.t,width:w,height:H-m.t-m.b,'aria-label':d.tahun},svg);hover(r,`<b>${d.tahun}</b>Volume: ${M.kg.fmt(d.volume_kg)}<br>Nilai: ${M.rp.fmt(d.nilai_rp)}`)})}
+function stat(){const A=avg(b0,b1),B=avg(a0,a1),ch=(B/A-1)*100,F=M[metric].fmt;$('#stat').innerHTML=`<div><b>${F(A)}</b><span>rata-rata ${b0}–${b1}</span></div><div><b>${F(B)}</b><span>rata-rata ${a0}–${a1}</span></div><div><b>${ch>0?'+':'−'}${nf(Math.abs(ch),1)}%</b><span>perubahan</span></div>`}
+function tabs(){const t=$('#tabs');t.innerHTML='';Object.keys(M).forEach(k=>{const b=document.createElement('button');b.textContent=M[k].label;b.setAttribute('role','tab');b.setAttribute('aria-selected',k===metric);b.onclick=()=>{metric=k;tabs();render()};t.appendChild(b)})}
+function sel(id,v){const s=$('#'+id);s.innerHTML=yrs.map(y=>`<option ${y===v?'selected':''}>${y}</option>`).join('');s.onchange=()=>{b0=+$('#b0').value;b1=+$('#b1').value;a0=+$('#a0').value;a1=+$('#a1').value;if(b0>b1)[b0,b1]=[b1,b0];if(a0>a1)[a0,a1]=[a1,a0];['b0','b1','a0','a1'].forEach(i=>$('#'+i).value=eval(i));render()}}
+function render(){draw();stat()}
+$('#tbl').innerHTML='<tr><th>Tahun</th><th class="n">Volume (kg)</th><th class="n">Nilai (Rp)</th></tr>'+D.map(d=>`<tr><td>${d.tahun}</td><td class="n">${nf(d.volume_kg)}</td><td class="n">${nf(d.nilai_rp)}</td></tr>`).join('');
+sel('b0',b0);sel('b1',b1);sel('a0',a0);sel('a1',a1);tabs();render();onResize(draw);</script></body></html>
